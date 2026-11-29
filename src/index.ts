@@ -1,8 +1,8 @@
 import {onRequest} from 'firebase-functions/https';
 import {setGlobalOptions} from 'firebase-functions';
 import * as logger from 'firebase-functions/logger';
-import {readTrends} from './trends';
-import {saveTrends} from './database';
+import {readTrends} from './trends.ts';
+import {saveTrends} from './database.ts';
 
 // Set the default region for all functions to Tokyo (asia-northeast1)
 setGlobalOptions({region: 'asia-northeast1'});
