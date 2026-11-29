@@ -15,20 +15,10 @@ export async function readTrends(woeid = 1): Promise<Trends.GetByWoeidResponse> 
   // Initialize the X API Client
   const client = new Client({bearerToken});
 
-  try {
-    console.log(`\n--- Fetching Trends for WOEID: ${woeid} ---`);
+  console.log(`\n--- Fetching Trends for WOEID: ${woeid} ---`);
 
-    // Fetch trends using the SDK
-    const response = await client.trends.getByWoeid(woeid, {
-      maxTrends: 10, // Optional: limit the number of trends
-    });
-
-    return response;
-  } catch (error) {
-    console.error(
-      'Failed to fetch trends:',
-      error instanceof Error ? error.message : error,
-    );
-    throw error;
-  }
+  // Fetch trends using the SDK
+  return client.trends.getByWoeid(woeid, {
+    maxTrends: 10, // Optional: limit the number of trends
+  });
 }
