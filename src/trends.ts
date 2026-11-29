@@ -15,8 +15,6 @@ export async function readTrends(woeid = 1): Promise<Trends.GetByWoeidResponse> 
   // Initialize the X API Client
   const client = new Client({bearerToken});
 
-  console.log(`\n--- Fetching Trends for WOEID: ${woeid} ---`);
-
   // Fetch trends using the SDK
   return client.trends.getByWoeid(woeid, {
     maxTrends: 10, // Optional: limit the number of trends

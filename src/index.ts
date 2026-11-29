@@ -23,7 +23,7 @@ export const getTrends = onRequest({cors: true}, async (request, response) => {
   }
 
   try {
-    logger.info(`Fetching trends for WOEID: ${woeid}`, {structuredData: true});
+    logger.info(`Fetching trends for WOEID: ${woeid}`);
     const trendsResponse = await readTrends(woeid);
 
     // Save to Firestore
