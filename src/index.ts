@@ -7,11 +7,6 @@ import {saveTrends} from './database';
 // Set the default region for all functions to Tokyo (asia-northeast1)
 setGlobalOptions({region: 'asia-northeast1'});
 
-// Load environment variables for local development (Firebase emulators)
-if (process.env['FUNCTIONS_EMULATOR'] === 'true') {
-  require('dotenv').config();
-}
-
 /**
  * Cloud Function to fetch X (Twitter) trends.
  *

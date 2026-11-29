@@ -9,11 +9,8 @@
     "firebase-functions": "latest"
   },
   "devDependencies": {
-    "@types/dotenv": "latest",
     "@types/node": "latest",
-    "dotenv": "latest",
     "firebase-tools": "latest",
-    "ts-node": "latest",
     "typescript": "latest"
   },
   "scripts": {
