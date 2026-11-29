@@ -19,18 +19,11 @@ export async function saveTrends(
   trends: Trends.GetByWoeidResponse,
 ): Promise<string> {
   try {
-    const collectionRef = db.collection('trends_history');
-
-    // Create a new document with an auto-generated ID
-    const docRef = collectionRef.doc();
-
-    const data = {
+    const docRef = await db.collection('trends_history').add({
       woeid,
       trends,
       createdAt: FieldValue.serverTimestamp(),
-    };
-
-    await docRef.set(data);
+    });
     return docRef.id;
   } catch (error) {
     console.error('Error saving to Firestore:', error);
