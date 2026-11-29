@@ -1,3 +1,4 @@
+import type {Trends} from '@xdevplatform/xdk';
 import {initializeApp} from 'firebase-admin/app';
 import {getFirestore, FieldValue} from 'firebase-admin/firestore';
 
@@ -13,7 +14,10 @@ const db = getFirestore();
  * @param woeid - The Where On Earth ID for the location
  * @param trends - The JSON data retrieved from the X API
  */
-export async function saveTrends(woeid: number, trends: unknown) {
+export async function saveTrends(
+  woeid: number,
+  trends: Trends.GetByWoeidResponse,
+): Promise<string> {
   try {
     const collectionRef = db.collection('trends_history');
 

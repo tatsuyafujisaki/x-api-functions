@@ -1,11 +1,11 @@
-import {Client} from '@xdevplatform/xdk';
+import {Client, type Trends} from '@xdevplatform/xdk';
 
 /**
  * Reads trends from X API v2 using the official XDK.
  *
  * @param woeid - The Where On Earth ID for the location (1 for Worldwide)
  */
-export async function readTrends(woeid = 1): Promise<unknown> {
+export async function readTrends(woeid = 1): Promise<Trends.GetByWoeidResponse> {
   const bearerToken = process.env['BEARER_TOKEN'];
 
   if (!bearerToken) {
