@@ -18,7 +18,7 @@ if (process.env['FUNCTIONS_EMULATOR'] === 'true') {
  * Usage:
  * https://asia-northeast1-<project-id>.cloudfunctions.net/getTrends?woeid=1
  */
-export const getTrends = onRequest(async (request, response) => {
+export const getTrends = onRequest({cors: true}, async (request, response) => {
   const woeidParam = request.query['woeid'] as string;
   const woeid = woeidParam ? parseInt(woeidParam, 10) : 1;
 
@@ -42,8 +42,6 @@ export const getTrends = onRequest(async (request, response) => {
       logger.error('Failed to save to Firestore', {error: dbError});
     }
 
-    // Set CORS if needed, or just return JSON
-    response.set('Access-Control-Allow-Origin', '*');
     console.log(JSON.stringify(trendsResponse, null, 2));
     response.json(trendsResponse);
   } catch (error) {
