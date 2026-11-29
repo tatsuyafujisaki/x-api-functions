@@ -3,7 +3,6 @@ import {logger, setGlobalOptions} from 'firebase-functions';
 import {readTrends} from './trends.ts';
 import {saveTrends} from './database.ts';
 
-// Set the default region for all functions to Tokyo (asia-northeast1)
 setGlobalOptions({region: 'asia-northeast1'});
 
 /**
@@ -25,7 +24,6 @@ export const getTrends = onRequest({cors: true}, async (request, response) => {
     logger.info(`Fetching trends for WOEID: ${woeid}`);
     const trendsResponse = await readTrends(woeid);
 
-    // Save to Firestore
     try {
       const docId = await saveTrends(woeid, trendsResponse);
       logger.info(

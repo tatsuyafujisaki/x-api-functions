@@ -12,11 +12,7 @@ export async function readTrends(woeid = 1): Promise<Trends.GetByWoeidResponse> 
     throw new Error('BEARER_TOKEN is not set in environment variables.');
   }
 
-  // Initialize the X API Client
   const client = new Client({bearerToken});
 
-  // Fetch trends using the SDK
-  return client.trends.getByWoeid(woeid, {
-    maxTrends: 10, // Optional: limit the number of trends
-  });
+  return client.trends.getByWoeid(woeid, {maxTrends: 10});
 }

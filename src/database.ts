@@ -2,8 +2,6 @@ import type {Trends} from '@xdevplatform/xdk';
 import {initializeApp} from 'firebase-admin/app';
 import {getFirestore, FieldValue} from 'firebase-admin/firestore';
 
-// Initialize Firebase Admin SDK
-// This only needs to be called once
 initializeApp();
 
 const db = getFirestore();
