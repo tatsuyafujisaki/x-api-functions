@@ -37,7 +37,6 @@ export const getTrends = onRequest({cors: true}, async (request, response) => {
       logger.error('Failed to save to Firestore', {error: dbError});
     }
 
-    console.log(JSON.stringify(trendsResponse, null, 2));
     response.json(trendsResponse);
   } catch (error) {
     logger.error('Error fetching trends', {
