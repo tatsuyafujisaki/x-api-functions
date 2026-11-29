@@ -1,8 +1,4 @@
 {
-  "main": "dist/index.js",
-  "engines": {
-    "node": "*"
-  },
   "dependencies": {
     "@xdevplatform/xdk": "latest",
     "firebase-admin": "latest",
@@ -13,15 +9,9 @@
     "firebase-tools": "latest",
     "typescript": "latest"
   },
-  "scripts": {
-    "compile": "tsc",
-    "build": "tsc",
-    "build:watch": "tsc --watch",
-    "serve": "npm run build && firebase emulators:start --only functions",
-    "shell": "npm run build && firebase functions:shell",
-    "start": "npm run shell",
-    "deploy": "firebase deploy --only functions",
-    "logs": "firebase functions:log"
+  "engines": {
+    "node": "*"
   },
+  "main": "dist/index.js",
   "private": true
 }
