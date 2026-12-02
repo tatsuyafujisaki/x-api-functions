@@ -12,10 +12,9 @@ setGlobalOptions({region: 'asia-northeast1'});
  * https://asia-northeast1-<project-id>.cloudfunctions.net/getTrends?woeid=1
  */
 export const getTrends = onRequest({cors: true}, async (request, response) => {
-  const woeidParam = request.query['woeid'] as string;
-  const woeid = woeidParam ? parseInt(woeidParam, 10) : 1;
+  const woeid = Number(request.query['woeid'] ?? 1);
 
-  if (isNaN(woeid)) {
+  if (!Number.isInteger(woeid) || woeid <= 0) {
     response.status(400).send('Invalid WOEID provided.');
     return;
   }
