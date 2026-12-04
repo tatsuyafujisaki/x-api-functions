@@ -1,5 +1,6 @@
 import {onRequest} from 'firebase-functions/https';
-import {logger, setGlobalOptions} from 'firebase-functions';
+import * as logger from 'firebase-functions/logger';
+import {setGlobalOptions} from 'firebase-functions/options';
 import {readTrends} from './trends.ts';
 import {saveTrends} from './database.ts';
 
