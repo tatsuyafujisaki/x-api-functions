@@ -33,14 +33,12 @@ export const getTrends = onRequest(
         );
       } catch (dbError) {
         // We log the error but don't fail the entire request if DB save fails
-        logger.error('Failed to save to Firestore', {error: dbError});
+        logger.error('Failed to save to Firestore', dbError);
       }
 
       response.json(trendsResponse);
     } catch (error) {
-      logger.error('Error fetching trends', {
-        error: error instanceof Error ? error.message : error,
-      });
+      logger.error('Error fetching trends', error);
       response
         .status(500)
         .send('Failed to fetch trends. Ensure BEARER_TOKEN is configured.');
