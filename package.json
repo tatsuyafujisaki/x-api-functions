@@ -1,18 +1,19 @@
 {
-  "dependencies": {
-    "@xdevplatform/xdk": "latest",
-    "firebase-admin": "latest",
-    "firebase-functions": "latest"
-  },
-  "devDependencies": {
-    "@types/node": "latest",
-    "firebase-tools": "latest",
-    "typescript": "latest"
-  },
-  "engines": {
-    "node": "26"
-  },
-  "main": "src/index.ts",
-  "private": true,
-  "type": "module"
+	"dependencies": {
+		"@xdevplatform/xdk": "latest",
+		"firebase-admin": "latest",
+		"firebase-functions": "latest"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "latest",
+		"@types/node": "latest",
+		"firebase-tools": "latest",
+		"typescript": "latest"
+	},
+	"engines": {
+		"node": "26"
+	},
+	"main": "src/index.ts",
+	"private": true,
+	"type": "module"
 }

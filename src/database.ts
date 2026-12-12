@@ -1,6 +1,6 @@
-import type {Trends} from '@xdevplatform/xdk';
-import {initializeApp} from 'firebase-admin/app';
-import {getFirestore, FieldValue} from 'firebase-admin/firestore';
+import type { Trends } from "@xdevplatform/xdk";
+import { initializeApp } from "firebase-admin/app";
+import { FieldValue, getFirestore } from "firebase-admin/firestore";
 
 initializeApp();
 
@@ -13,13 +13,13 @@ const db = getFirestore();
  * @param trends - The JSON data retrieved from the X API
  */
 export async function saveTrends(
-  woeid: number,
-  trends: Trends.GetByWoeidResponse,
+	woeid: number,
+	trends: Trends.GetByWoeidResponse,
 ): Promise<string> {
-  const docRef = await db.collection('trends_history').add({
-    woeid,
-    trends,
-    createdAt: FieldValue.serverTimestamp(),
-  });
-  return docRef.id;
+	const docRef = await db.collection("trends_history").add({
+		woeid,
+		trends,
+		createdAt: FieldValue.serverTimestamp(),
+	});
+	return docRef.id;
 }
