@@ -1,3 +1,4 @@
+import type { Trends } from "@xdevplatform/xdk";
 import { onRequest } from "firebase-functions/https";
 import * as logger from "firebase-functions/logger";
 import { setGlobalOptions } from "firebase-functions/options";
@@ -22,26 +23,28 @@ export const getTrends = onRequest(
 			return;
 		}
 
+		logger.info(`Fetching trends for WOEID: ${woeid}`);
+		let trendsResponse: Trends.GetByWoeidResponse;
 		try {
-			logger.info(`Fetching trends for WOEID: ${woeid}`);
-			const trendsResponse = await readTrends(woeid);
-
-			try {
-				const docId = await saveTrends(woeid, trendsResponse);
-				logger.info(
-					`Successfully saved trends to Firestore with doc ID: ${docId}`,
-				);
-			} catch (dbError) {
-				// We log the error but don't fail the entire request if DB save fails
-				logger.error("Failed to save to Firestore", dbError);
-			}
-
-			response.json(trendsResponse);
+			trendsResponse = await readTrends(woeid);
 		} catch (error) {
 			logger.error("Error fetching trends", error);
 			response
 				.status(500)
 				.send("Failed to fetch trends. Ensure BEARER_TOKEN is configured.");
+			return;
 		}
+
+		try {
+			const docId = await saveTrends(woeid, trendsResponse);
+			logger.info(
+				`Successfully saved trends to Firestore with doc ID: ${docId}`,
+			);
+		} catch (error) {
+			// A failed save is logged but doesn't fail the request.
+			logger.error("Failed to save to Firestore", error);
+		}
+
+		response.json(trendsResponse);
 	},
 );
