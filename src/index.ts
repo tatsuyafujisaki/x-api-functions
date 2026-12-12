@@ -29,9 +29,7 @@ export const getTrends = onRequest(
 			trendsResponse = await readTrends(woeid);
 		} catch (error) {
 			logger.error("Error fetching trends", error);
-			response
-				.status(500)
-				.send("Failed to fetch trends. Ensure BEARER_TOKEN is configured.");
+			response.status(500).send("Failed to fetch trends.");
 			return;
 		}
 
